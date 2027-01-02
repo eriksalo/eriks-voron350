@@ -1,0 +1,14 @@
+/* Tool names in Mainsail. Display only: Klipper still calls them extruder (T2) and extruder1 (T1).
+   Labels go by position, so update this file when a tool is added or renumbered. */
+
+/* Temperatures panel: row 1 = extruder, row 2 = extruder1 */
+.temperature-panel-table tbody tr:nth-child(1) td.name span,
+.temperature-panel-table tbody tr:nth-child(2) td.name span { font-size: 0; }
+.temperature-panel-table tbody tr:nth-child(1) td.name span::after { content: "T2 - Rapido ACE"; font-size: 0.875rem; }
+.temperature-panel-table tbody tr:nth-child(2) td.name span::after { content: "T1 - Bambu 0.4"; font-size: 0.875rem; }
+
+/* Extruder panel tool buttons: adds the head name after T1/T2, only while there are exactly two tools */
+.extruder-control-panel ._btn-group > button:not(._btn-qs):first-child:nth-last-child(2) > .v-btn__content,
+.extruder-control-panel ._btn-group > button:not(._btn-qs):last-child:nth-child(2) > .v-btn__content { text-transform: none; white-space: pre; }
+.extruder-control-panel ._btn-group > button:not(._btn-qs):first-child:nth-last-child(2) > .v-btn__content::after { content: " - Bambu 0.4"; }
+.extruder-control-panel ._btn-group > button:not(._btn-qs):last-child:nth-child(2) > .v-btn__content::after { content: " - Rapido ACE"; }
